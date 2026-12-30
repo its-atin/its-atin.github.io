@@ -10,3 +10,7 @@ typographer = false
 [params.analytics]
 enabled = true
 endpoint = "https://its-atin.goatcounter.com/count"
+
+[params.webring]
+# Set this to the handle shown in the Coding Club IITG directory once listed.
+handle = "its-atin"

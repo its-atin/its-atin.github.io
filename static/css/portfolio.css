@@ -827,6 +827,81 @@ h3 {
 .homepage section:last-child {
   padding-inline: 22px;
 }
+.webring {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 4px 16px;
+  margin-bottom: 16px;
+  padding: 5px 18px;
+  border: 1px solid var(--rim);
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--paper) 45%, transparent);
+  font-size: 13px;
+  color: var(--soft);
+}
+.webring-controls {
+  justify-content: center;
+  order: 0;
+  width: auto;
+  gap: 4px;
+}
+.webring-controls a {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 8px;
+}
+.webring-controls a:hover {
+  background: var(--wash);
+}
+.webring-controls a::after {
+  display: none;
+}
+.webring-arrow svg {
+  width: 20px;
+}
+.webring-logo svg {
+  height: 26px;
+}
+.webring-heart {
+  font-size: 1.2em;
+  line-height: 1;
+}
+.webring-copyright {
+  text-align: right;
+}
+.webring-separator {
+  display: none;
+}
+@media (max-width: 520px) {
+  .webring {
+    grid-template-columns: auto auto auto;
+    justify-content: center;
+    column-gap: 6px;
+    padding: 4px 12px 10px;
+    text-align: center;
+  }
+  .webring-controls {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+  .webring-separator {
+    display: block;
+  }
+  .webring-copyright {
+    text-align: inherit;
+  }
+}
+@media (max-width: 300px) {
+  .webring {
+    column-gap: 4px;
+    padding-inline: 8px;
+    font-size: 12px;
+  }
+}
 .updates {
   list-style: none;
   margin: 0;

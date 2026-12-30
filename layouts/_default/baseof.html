@@ -58,6 +58,9 @@
           {{ block "main" . }}{{ end }}
         </div>
       </main>
+      {{ if .IsHome }}
+        {{ partial "webring.html" . }}
+      {{ end }}
     </div>
     <script src="/js/theme.js"></script>
     {{ if eq .Layout "experience" }}

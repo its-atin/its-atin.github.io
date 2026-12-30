@@ -1,0 +1,28 @@
+{{ $directory := "https://codingclub.in/webring" }}
+{{ $handle := site.Params.webring.handle }}
+<footer class="webring">
+  <p>Made with <span class="webring-heart">❤︎</span></p>
+  <nav class="webring-controls" aria-label="Coding Club IITG webring">
+    {{ with $handle }}
+      <a class="webring-arrow" href="{{ printf "%s/prev/%s" $directory . }}" title="Previous site" aria-label="Previous site in the Coding Club IITG webring">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M19 12H5m6-6-6 6 6 6"/>
+        </svg>
+      </a>
+    {{ end }}
+    <a class="webring-logo" href="{{ $directory }}" title="Coding Club IITG webring" aria-label="Coding Club IITG webring">
+      <svg viewBox="4 0 24 32" fill="currentColor" aria-hidden="true">
+        <path d="M27 31V25.3L21 21l6-4.6-3.8-3.2-6.9 4.5L14.1 16 27 7V1L16 8.1 5 1V6.8l6.2 4.6L5 16 27 31zM5 31l8.2-5.5L9 22.8l-4 3z"/>
+      </svg>
+    </a>
+    {{ with $handle }}
+      <a class="webring-arrow" href="{{ printf "%s/next/%s" $directory . }}" title="Next site" aria-label="Next site in the Coding Club IITG webring">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 12h14M13 6l6 6-6 6"/>
+        </svg>
+      </a>
+    {{ end }}
+  </nav>
+  <span class="webring-separator" aria-hidden="true">•</span>
+  <p class="webring-copyright">© {{ now.Year }} {{ site.Title }}</p>
+</footer>
