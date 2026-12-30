@@ -1,0 +1,54 @@
+name: Publish portfolio to GitHub Pages
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Install Hugo standard
+        env:
+          HUGO_VERSION: '0.172.2'
+          HUGO_SHA256: 8f27e562529248dad36756f6f21a9b9564bf0bfa0e6e1c7157c35c8469e32980
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl -fsSL --retry 3 -o hugo.tar.gz "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_${HUGO_VERSION}_linux-amd64.tar.gz"
+          echo "$HUGO_SHA256  hugo.tar.gz" | sha256sum --check
+          tar -xzf hugo.tar.gz hugo
+
+      - name: Build into a fresh directory
+        run: |
+          "$RUNNER_TEMP/hugo" --environment production --minify --panicOnWarning --destination "$RUNNER_TEMP/site"
+          test -s "$RUNNER_TEMP/site/index.html"
+          test -s "$RUNNER_TEMP/site/cv/index.html"
+          test ! -e "$RUNNER_TEMP/site/index.xml"
+
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: ${{ runner.temp }}/site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
