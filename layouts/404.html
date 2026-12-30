@@ -1,0 +1,56 @@
+{{ define "main" }}
+  <div class="missing-page">
+    <div class="missing-heading">
+      <svg viewBox="0 0 204 204" text-anchor="middle" font-size="24" font-weight="700">
+        <g aria-hidden="true">
+          <defs>
+            <rect id="clue-tile" width="42" height="42" rx="10" stroke-width="3"/>
+          </defs>
+          <g fill="var(--mid)" opacity=".36">
+            {{ range slice 30 78 126 174 }}
+              {{ $y := . }}
+              {{ range slice 30 78 126 174 }}<circle cx="{{ . }}" cy="{{ $y }}" r="2.6"/>{{ end }}
+            {{ end }}
+          </g>
+          <g fill="var(--tint)" stroke="var(--edge)">
+            <use href="#clue-tile" x="57" y="9"/>
+            <use href="#clue-tile" x="57" y="105"/>
+            <use href="#clue-tile" x="57" y="153"/>
+          </g>
+          <g fill="var(--ink)">
+            <text x="78" y="38">L</text>
+            <text x="78" y="134">S</text>
+            <text x="78" y="182">T</text>
+            <text x="65" y="22" font-size="10">1</text>
+          </g>
+          <g fill="var(--highlight-fill)" stroke="var(--cv-fill)">
+            <use href="#clue-tile" x="9" y="57"/>
+            <use href="#clue-tile" x="105" y="57"/>
+            <use href="#clue-tile" x="153" y="57"/>
+          </g>
+          <g fill="var(--cv-fill)">
+            <text x="30" y="86">H</text>
+            <text x="126" y="86">M</text>
+            <text x="174" y="86">E</text>
+            <text x="17" y="70" font-size="10">2</text>
+          </g>
+          <g stroke="var(--ink)" stroke-linecap="round">
+            <path d="M59 97 23 133" stroke-width="14"/>
+            <path d="M49 107 23 133" stroke="var(--mid)" stroke-width="7"/>
+            <circle cx="78" cy="78" r="29" fill="var(--accent)" stroke-width="4"/>
+          </g>
+          <text x="78" y="89" fill="var(--cobalt)" font-size="33">O</text>
+        </g>
+        <a href="/" aria-label="Go home">
+          <rect x="6" y="54" width="192" height="48" fill="transparent"/>
+          <circle cx="78" cy="78" r="31" fill="transparent"/>
+          <path d="M59 97 23 133" stroke="transparent" stroke-width="24" stroke-linecap="round"/>
+        </a>
+      </svg>
+      <h1>404<span class="sr-only"> – Page not found</span>
+      </h1>
+    </div>
+    <p>I haven’t a clue where this page went. <a href="/">Let’s go home.</a>
+    </p>
+  </div>
+{{ end }}

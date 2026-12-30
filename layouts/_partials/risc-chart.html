@@ -1,0 +1,16 @@
+{{ with .benchmark }}
+  <figure class="chart">
+    <figcaption>
+      <b>{{ printf "%.1f" (float .speedup_approx) }}×</b> faster digit inference</figcaption>
+    <div class="legend">
+      <span>CPU only</span>
+      <span>~{{ lang.FormatNumber 0 .cpu_cycles_approx }} cycles</span>
+    </div>
+    <span class="track" style="width:100%"></span>
+    <div class="legend">
+      <span>CPU + MAC</span>
+      <span>~{{ lang.FormatNumber 0 .mac_cycles_approx }} cycles</span>
+    </div>
+    <span class="track result" style="width:{{ div (mul 100.0 .mac_cycles_approx) .cpu_cycles_approx }}%"></span>
+  </figure>
+{{ end }}

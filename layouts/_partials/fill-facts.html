@@ -1,0 +1,5 @@
+{{- $text := .text -}}
+{{- range $key, $value := .facts -}}
+  {{- $text = replace $text (printf "{%s}" $key) (printf "%v" $value) -}}
+{{- end -}}
+{{- return $text -}}

@@ -1,0 +1,58 @@
+{{ define "main" }}
+  {{ with partial "project.html" . }}
+    <section class="showcase vdb-card">
+      <div>
+        <div class="label">{{ .area }} · {{ partial "project-period.html" . }}
+        </div>
+        <div class="project-title">
+          <span class="symbol">{{ partial "vectordb-icon.html" . }}</span>
+          <h2>V0iDb</h2>
+        </div>
+        <h3>Phase I · Research</h3>
+        <p>{{ .contribution }}</p>
+        <p style="margin-top:8px">
+          On one million vectors from {{ .experiment.dataset }}, we read
+          {{ delimit .experiment.fewer_bytes_vs_fixed_probing "–" }}% fewer bytes than fixed probing
+          at roughly {{ .experiment.recall_at_10_approx }} Recall@10.
+        </p>
+      </div>
+      {{ partial "vectordb-chart.html" . }}
+      <div class="phase-build">
+        <h3>Phase II · Database development (ongoing)</h3>
+        <p>{{ .development }}</p>
+        <ul class="tech-tags" aria-label="Technologies">{{ range .tags }}<li>{{ . }}</li>{{ end }}</ul>
+        <div class="resources">
+          <a data-event="vectordb-github" href="{{ .repository }}" aria-label="GitHub repository for VectorDB">GitHub {{ partial "arrow.html" . }}</a>
+          <a data-event="vectordb-pr" href="{{ .pull_request }}">My pull request {{ partial "arrow.html" . }}</a>
+        </div>
+      </div>
+      <figure class="chart">
+        <figcaption class="flow-caption">How the index handles an insertion
+          <button class="flow-replay" type="button" hidden aria-controls="insertion-flow" aria-label="Replay vector insertion, split and repair">
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/>
+            </svg>Replay
+          </button>
+        </figcaption>
+        {{ partial "vector-flow.html" . }}
+        <div class="standing">
+          After the split, the gold vector sits near both partitions.
+          Repair adds a reference to it in the upper partition (dashed circle),
+          so a search in either one can find it.
+        </div>
+      </figure>
+    </section>
+    <script defer src="/js/vector-flow.js"></script>
+    {{ partial "diagram-viewer.html" . }}
+  {{ end }}
+{{ end }}

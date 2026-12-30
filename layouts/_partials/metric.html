@@ -1,0 +1,2 @@
+{{- $text := printf .format (float .value) -}}
+<td>{{ if eq .value .best }}<mark>{{ $text }}</mark>{{ else }}{{ $text }}{{ end }}</td>

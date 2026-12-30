@@ -1,0 +1,58 @@
+.outside-cs {
+  grid-column: 1/-1;
+  background: var(--paper, #fff);
+  border-radius: 22px;
+}
+.outside-cs h2 {
+  margin: 0 0 20px;
+}
+.pastimes {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 26px;
+}
+.pastimes svg {
+  width: 100px;
+  height: 80px;
+  display: block;
+  margin: 0 auto 14px;
+  stroke: var(--solid, #142654);
+  fill: #fff;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.pastimes .blue {
+  fill: var(--secondary, #89acff);
+}
+.pastimes .sun {
+  fill: var(--accent, #ffd065);
+}
+.pastimes h3 {
+  text-align: center;
+  margin: 0 0 8px;
+  color: var(--deep, #2546a3);
+  font-size: 18px;
+}
+.pastimes p {
+  font-size: 15px;
+  line-height: 1.55;
+  margin: 0;
+  color: var(--soft, #43577c);
+}
+@media (max-width: 960px) {
+  .pastimes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 560px) {
+  .pastimes {
+    grid-template-columns: 1fr;
+  }
+  .pastimes svg {
+    margin-bottom: 6px;
+  }
+  .pastimes p {
+    text-align: center;
+  }
+}

@@ -1,0 +1,11 @@
+<figure class="chart imc-ranks" aria-label="IMC Prosperity team rankings">
+  {{ range $i, $rank := slice .final_rank .peak_rank }}
+    <div class="imc-rank">
+      <div class="imc-world">
+        <b>#{{ $rank.global }}</b> worldwide <small>{{ if $i }}Peak{{ else }}Final{{ end }}</small>
+      </div>
+      <div class="standing">
+        <b>#{{ $rank.india }}</b> in India · <b>#{{ $rank.iit_guwahati }}</b> at IIT Guwahati</div>
+    </div>
+  {{ end }}
+</figure>

@@ -1,0 +1,94 @@
+<header>
+  <a class="brand" id="brand" aria-label="its-atin home" href="/">
+    <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+      <rect width="34" height="34" rx="11" fill="var(--solid)"/>
+      <g fill="var(--accent)">
+        <rect x="6" y="14" width="6" height="6" rx="1.6"/>
+        <rect x="14" y="14" width="6" height="6" rx="1.6"/>
+        <rect x="22" y="14" width="6" height="6" rx="1.6"/>
+      </g>
+      <g fill="var(--secondary)">
+        <rect x="14" y="6" width="6" height="6" rx="1.6"/>
+        <rect x="14" y="22" width="6" height="6" rx="1.6"/>
+      </g>
+    </svg>its-atin</a>
+  <button
+    class="circle menu-toggle"
+    type="button"
+    aria-label="Main menu"
+    aria-expanded="false"
+    aria-controls="main-nav"
+   hidden>
+    <svg
+      width="20"
+      height="20"
+      viewBox="0 0 20 20"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      aria-hidden="true"
+    >
+      <path d="M3 5h14M3 10h14M3 15h14"/>
+      <path d="M5 5l10 10M15 5L5 15"/>
+    </svg>
+  </button>
+  <nav id="main-nav" aria-label="Main">
+    {{- $active := cond (isset .Params "project") "projects" (cond .IsHome "home" .Layout) -}}
+    {{- range slice "Home" "Projects" "Experience" "Achievements" "About" -}}
+      {{- $slug := lower . -}}
+      {{- $url := cond (eq $slug "home") "/" (printf "/%s/" $slug) -}}
+      {{- $current := cond $.Params.project "location" "page" -}}
+      <a href="{{ $url }}"{{ if eq $slug $active }} aria-current="{{ $current }}"{{ end }}>{{ . }}</a>
+    {{- end -}}
+    {{ partial "cv-link.html" "CV" }}
+  </nav>
+  <div id="theme" role="group" aria-label="Colour theme">
+    <button class="circle" data-mode="light" aria-label="Light" title="Light">
+      <svg
+        width="21"
+        height="21"
+        viewBox="0 0 24 24"
+        stroke="currentColor"
+        fill="none"
+        stroke-width="2.2"
+        stroke-linecap="round"
+        aria-hidden="true"
+      >
+        <circle cx="12" cy="12" r="4"/>
+        <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/>
+      </svg>
+    </button>
+    <button class="circle" data-mode="dark" aria-label="Dark" title="Dark">
+      <svg
+        width="21"
+        height="21"
+        viewBox="0 0 24 24"
+        stroke="currentColor"
+        fill="none"
+        stroke-width="2.2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M21 14A9.3 9.3 0 0 1 10 3 9.3 9.3 0 1 0 21 14Z"/>
+      </svg>
+    </button>
+    <button class="circle" data-mode="system" aria-label="System" title="System">
+      <svg
+        width="21"
+        height="21"
+        viewBox="0 0 24 24"
+        stroke="currentColor"
+        fill="none"
+        stroke-width="2.2"
+        stroke-linecap="round"
+        aria-hidden="true"
+      >
+        <rect x="2" y="3" width="20" height="14" rx="3"/>
+        <path d="M12 17v4m-4 0h8"/>
+      </svg>
+    </button>
+  </div>
+</header>
+<script src="/js/menu.js"></script>

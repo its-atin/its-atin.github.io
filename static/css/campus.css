@@ -1,0 +1,64 @@
+.campus {
+  grid-column: 1/-1;
+}
+.campus-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.campus-grid article {
+  background: var(--wash, #ecf1ff);
+  border-radius: 18px;
+  padding: clamp(16px, 1.6vw, 24px);
+}
+.campus-grid a {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: start;
+  gap: 14px 6px;
+  color: var(--ink, #142654);
+  font-size: 18px;
+  line-height: 1.3;
+  font-weight: 650;
+  text-decoration: none;
+}
+.campus-grid a:hover span,
+.campus-grid a:focus-visible span {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.campus-grid svg {
+  grid-area: 1/2;
+  color: var(--deep, #2546a3);
+}
+.campus-grid span {
+  grid-column: 1/-1;
+}
+.campus-grid img {
+  border-radius: 13px;
+  object-fit: contain;
+  background: #fff;
+}
+.campus-grid img[src$='finance.png'] {
+  background: #000;
+  object-position: 7.3px 1px;
+}
+.campus-role {
+  font-size: 14px;
+  line-height: 1.45;
+  font-weight: 600;
+  color: var(--deep, #2546a3);
+  margin-top: 5px;
+}
+.campus-grid article p {
+  margin: 12px 0 0;
+  color: var(--soft, #43577c);
+  font-size: 15px;
+  line-height: 1.55;
+}
+@media (max-width: 850px) {
+  .campus-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}

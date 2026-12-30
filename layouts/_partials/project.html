@@ -1,0 +1,3 @@
+{{- $matches := where hugo.Data.profile.projects "id" .Params.project_id -}}
+{{- if ne (len $matches) 1 }}{{ errorf "Expected one profile project for %s" .Params.project_id }}{{ end -}}
+{{- return (index $matches 0) -}}

@@ -1,0 +1,24 @@
+{{ define "main" }}
+  {{ range (where site.RegularPages "Params.project" true).ByWeight }}
+    {{ $project := partial "project.html" . }}
+    <section class="showcase">
+      <div>
+        <div class="label">{{ $project.area }} · {{ partial "project-period.html" $project }}
+        </div>
+        <div class="project-title">
+          <span class="symbol">{{ partial (printf "%s-icon.html" .Layout) . }}</span>
+          <h2>
+            <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+          </h2>
+        </div>
+        {{ .Content }}
+        {{ $title := .Title }}
+        <div class="resources">
+          <a href="{{ .RelPermalink }}" aria-label="Project details for {{ $title }}">Project details <span class="details-arrow" aria-hidden="true">→</span>
+          </a>{{ if $project.repository }}<a data-event="{{ .Layout }}-github" href="{{ $project.repository }}" aria-label="GitHub repository for {{ $title }}">GitHub {{ partial "arrow.html" . }}</a>{{ end }}
+        </div>
+      </div>
+      {{ partial (printf "%s-chart.html" .Layout) $project }}
+    </section>
+  {{ end }}
+{{ end }}

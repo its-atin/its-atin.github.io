@@ -1,0 +1,11 @@
+{{- with .date -}}
+  {{- time.Format "Jan 2006" (printf "%s-01" .) -}}
+{{- else -}}
+  {{- $start := printf "%s-01" .start -}}
+  {{- if .end -}}
+    {{- $end := printf "%s-01" .end -}}
+    {{- time.Format (cond (eq (substr .start 0 4) (substr .end 0 4)) "Jan" "Jan 2006") $start }} – {{ time.Format "Jan 2006" $end -}}
+  {{- else -}}
+    {{- replace (time.Format "Jan 2006" $start) "Sept" "Sep" }} – present
+  {{- end -}}
+{{- end -}}

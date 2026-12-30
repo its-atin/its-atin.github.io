@@ -1,0 +1,45 @@
+{{- $profile := hugo.Data.profile -}}
+{{- $icpc := index (where $profile.achievements "event" "ICPC India Prelims") 0 -}}
+{{- $quant := index (where $profile.achievements "event" "IICPC QuantFest") 0 -}}
+{{- $jee := index (where $profile.achievements "event" "JEE Advanced") 0 -}}
+{{- $main := index (where $profile.achievements "event" "JEE Main") 0 -}}
+{{- $sat := index (where $profile.achievements "event" "SAT") 0 -}}
+{{- $xii := index (where $profile.education.school "level" "Senior Secondary") 0 -}}
+{{- $x := index (where $profile.education.school "level" "Secondary") 0 -}}
+{{- $imc := index (where $profile.projects "id" "prosperity") 0 -}}
+{{- $facts := dict
+  "sat" $sat.score "sat_math" $sat.math
+  "icpc" (partial "ordinal.html" $icpc.rank) "teams" $icpc.teams
+  "quantfest" (partial "ordinal.html" $quant.rank) "jee" $jee.rank
+  "jee_main" $main.rank "jee_percentile" $main.percentile
+  "class_xii" $xii.percent "class_x" $x.percent "prosperity" $imc.name
+  "campus_rank" (cond (eq $imc.final_rank.iit_guwahati 1) "first" (partial "ordinal.html" $imc.final_rank.iit_guwahati)) -}}
+{{- $archive := .archive -}}
+{{- $entries := slice -}}
+{{- range sort hugo.Data.updates "date" "desc" -}}
+  {{- if or $archive (eq (len .date) 7) -}}
+    {{- $entries = $entries | append . -}}
+  {{- end -}}
+{{- end -}}
+{{- if not $archive }}{{ $entries = first 4 $entries }}{{ end -}}
+{{- $year := "" -}}
+{{- $step := 0 -}}
+<ol class="updates">
+{{- range $entries }}
+  {{- $current := substr .date 0 4 -}}
+  {{- $boundary := and (ne $year "") (ne $year $current) -}}
+  {{- if $boundary }}{{ $step = add $step 1 }}{{ end -}}
+  {{- $year = $current -}}
+  <li style="--step: {{ $step }}"{{ if $boundary }} class="year-start"{{ end }}>
+    {{ if .target }}<a href="{{ .target }}">{{ else }}<div>{{ end }}
+    {{ $date := .date }}
+    {{ if eq (len .date) 7 }}
+      {{ $date = replace (time.Format "Jan ’06" (printf "%s-01" .date)) "Sept" "Sep" }}
+    {{ end }}
+    <time datetime="{{ .date }}">{{ $date }}</time>
+    <i aria-hidden="true"></i>
+    <span>{{ partial "fill-facts.html" (dict "text" .text "facts" $facts) | markdownify }}</span>
+    {{ if .target }}</a>{{ else }}</div>{{ end }}
+  </li>
+{{- end }}
+</ol>

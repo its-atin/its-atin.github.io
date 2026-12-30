@@ -1,0 +1,123 @@
+{{ define "main" }}
+  {{ with index (where hugo.Data.profile.experience "id" "neophyte") 0 }}
+    <section class="showcase internship">
+      <div>
+        <div class="label">{{ time.Format "January" (printf "%s-01" .start) }} – {{ time.Format "January 2006" (printf "%s-01" .end) }} · {{ .location }}</div>
+        <div class="project-title">
+          <span class="symbol">
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M2 12Q12-3 22 12 12 27 2 12Z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+          </span>
+          <h2>{{ .organisation }}</h2>
+        </div>
+        <h3>{{ replace .role " and " " & " }}</h3>
+        <p>
+          My goal was to help automate inventory tracking by identifying product SKUs in images from
+          cameras overlooking warehouse shelves. The dataset had about
+          {{ lang.FormatNumber 0 .dataset.approximate_images }} images across roughly
+          {{ .dataset.approximate_categories }} categories. The largest class had
+          {{ .dataset.largest_class }} images and the smallest had just {{ .dataset.smallest_class }}, a
+          {{ div (float .dataset.largest_class) .dataset.smallest_class }}:1 imbalance.
+        </p>
+        <p>
+          I cleaned the dataset and augmented it with synthetic images. I then used transfer learning to
+          fine-tune four pretrained models to classify the products.
+        </p>
+        <p>
+          I also explored K-means and hierarchical clustering to see whether images of the same product
+          naturally grouped together. I extracted visual features from {{ .clustering.features }}, applied
+          L2 normalisation and used PCA and UMAP to reduce the features from
+          {{ lang.FormatNumber 0 .clustering.input_dimensions }} dimensions to
+          {{ .clustering.output_dimensions }}.
+        </p>
+        <ul class="tech-tags" aria-label="Tools and techniques">
+          {{ range .tags }}<li>{{ . }}</li>{{ end }}
+        </ul>
+      </div>
+      <div class="chart benchmarks">
+        <table>
+          <caption>Model comparison</caption>
+          <thead>
+            <tr>
+              <th scope="col">Model</th>
+              <th scope="col">Accuracy</th>
+              <th scope="col">
+                <span
+                  data-metric="macro-f1"
+                  title="F1 balances precision and recall. Macro F1 averages the F1 scores of all product classes, giving rare and common products equal weight."
+                >Macro F1</span>
+              </th>
+              <th scope="col">Images/s</th>
+              <th scope="col">
+                <span
+                  data-metric="params"
+                  title="The number of parameters in the model, such as weights and biases. M means million. Fewer parameters take less storage at the same precision."
+                >Params</span>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {{ $accuracy := (index (sort .results "accuracy_percent" "desc") 0).accuracy_percent }}
+            {{ $f1 := (index (sort .results "macro_f1" "desc") 0).macro_f1 }}
+            {{ $speed := (index (sort .results "images_per_second" "desc") 0).images_per_second }}
+            {{ $size := (index (sort .results "parameters_millions" "asc") 0).parameters_millions }}
+            {{ range .results }}
+              <tr>
+                <th scope="row">{{ .model }}</th>
+                {{ partial "metric.html" (dict "value" .accuracy_percent "best" $accuracy "format" "%.2f%%") }}
+                {{ partial "metric.html" (dict "value" .macro_f1 "best" $f1 "format" "%.4f") }}
+                {{ partial "metric.html" (dict "value" .images_per_second "best" $speed "format" "%.1f") }}
+                {{ partial "metric.html" (dict "value" .parameters_millions "best" $size "format" "%.2fM") }}</tr>
+            {{ end }}
+          </tbody>
+        </table>
+        <table>
+          <caption>Clustering results</caption>
+          <thead>
+            <tr>
+              <th scope="col">Method</th>
+              <th scope="col">Accuracy</th>
+              <th scope="col">
+                <span
+                  data-metric="ari"
+                  title="The adjusted Rand index measures how closely clusters match the product labels, accounting for agreement by chance."
+                >ARI</span>
+              </th>
+              <th scope="col">
+                <span
+                  data-metric="nmi"
+                  title="Normalised mutual information measures how much the clusters tell us about the product labels, on a scale from 0 to 1."
+                >NMI</span>
+              </th>
+              <th scope="col">Dimensions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {{ $clustering := .clustering }}
+            {{ range $clustering.results }}
+              <tr>
+                <th scope="row">{{ .method }}</th>
+                <td>{{ printf "%.1f%%" (float .accuracy_percent) }}</td>
+                <td>{{ printf "%.3f" (float .ari) }}</td>
+                <td>{{ printf "%.3f" (float .nmi) }}</td>
+                <td>{{ lang.FormatNumber 0 $clustering.input_dimensions }} → {{ $clustering.output_dimensions }}</td>
+              </tr>
+            {{ end }}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  {{ end }}
+{{ end }}

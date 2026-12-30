@@ -1,0 +1,17 @@
+{{- $savings := .experiment.fewer_bytes_vs_fixed_probing -}}
+{{- $low := sub 100 (index $savings 1) -}}
+{{- $high := sub 100 (index $savings 0) -}}
+<figure class="chart">
+  <figcaption>
+    <b>{{ delimit $savings "–" }}%</b> fewer bytes read</figcaption>
+  <div class="legend">
+    <span>Fixed probing</span>
+    <span>100%</span>
+  </div>
+  <span class="track" style="width:100%"></span>
+  <div class="legend">
+    <span>Adaptive scanning</span>
+    <span>{{ $low }}–{{ $high }}%</span>
+  </div>
+  <span class="track result" style="width:{{ div (add $low $high) 2.0 }}%"></span>
+</figure>

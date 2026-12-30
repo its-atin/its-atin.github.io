@@ -1,0 +1,253 @@
+{{- $b := .benchmark -}}
+{{- $facts := dict
+  "clock" $b.clock_mhz "calls" $b.calls_per_digit
+  "int16" (printf "%.2f" (float $b.int16_speedup))
+  "fp32" (printf "%.2f" (float $b.fp32_speedup))
+  "cpu" (lang.FormatNumber 0 $b.cpu_cycles_approx)
+  "mac" (lang.FormatNumber 0 $b.mac_cycles_approx)
+  "speedup" (printf "%.1f" (float $b.speedup_approx)) -}}
+<div class="soc-detail">
+  <section>
+    <div>
+      <h2>SoC architecture and integration</h2>
+      <p>{{ partial "fill-facts.html" (dict "text" .details.architecture "facts" $facts) | markdownify }}</p>
+      <p>{{ .details.integration }}</p>
+      <a data-event="risc-github" href="{{ .repository }}">View the SoC on GitHub</a>
+    </div>
+    <figure>
+      <svg
+        viewBox="0 0 400 270"
+        data-diagram="SoC architecture"
+        role="img"
+        aria-label="RISC-V SoC architecture. Instruction data flows from instruction BRAM to the CPU. The CPU accesses the memory-mapped bus. Bidirectional bus links connect to peripherals, data BRAM Port A, and the MAC. Data BRAM Port B carries the MAC read address and returns data over a direct connection."
+      >
+        <rect class="soc-boundary" x="5" y="5" width="390" height="260" rx="18"/>
+        <text x="24" y="32" text-anchor="start">RISC-V SoC</text>
+
+        <g class="wire">
+          <!-- Instruction fetch and CPU access to the bus -->
+          <path d="M178 67H213 M207 61L213 67 207 73 M282 92V112 M276 98L282 92 288 98 M276 106L282 112 288 106"/>
+          <!-- Peripheral, Port A and MAC register connections -->
+          <path
+            d="M152 137H178 M158 131L152 137 158 143 M172 131L178 137 172 143 M210 162V174H90V205 M204 168L210 162 216 168 M84 199L90 205 96 199 M309 162V205 M303 168L309 162 315 168 M303 199L309 205 315 199"
+          />
+          <!-- Direct MAC-to-BRAM read port -->
+          <path d="M154 230H239 M160 224L154 230 160 236 M233 224L239 230 233 236"/>
+        </g>
+
+        <rect class="block" x="24" y="45" width="154" height="44" rx="13"/>
+        <text x="101" y="73">Instruction BRAM</text>
+        <rect class="block" x="216" y="45" width="132" height="44" rx="13"/>
+        <text x="282" y="73">RISC-V CPU</text>
+        <rect class="block" x="181" y="115" width="195" height="44" rx="13"/>
+        <text x="278.5" y="143">Memory-mapped bus</text>
+        <rect class="block" x="24" y="115" width="125" height="44" rx="13"/>
+        <text x="86.5" y="143">Peripherals</text>
+        <rect class="block" x="24" y="208" width="127" height="44" rx="13"/>
+        <text x="87.5" y="236">Data BRAM</text>
+        <rect class="gold" x="242" y="208" width="134" height="44" rx="13"/>
+        <text class="dark-ink" x="309" y="236">DMA MAC</text>
+
+        <g class="soc-port-label">
+          <text x="103" y="195" text-anchor="start">Port A</text>
+          <text x="196.5" y="221">Port B</text>
+          <text x="320" y="189" text-anchor="start">MMIO</text>
+        </g>
+      </svg>
+      <figcaption>The CPU accesses data BRAM through Port A. The MAC reads directly through Port B and exchanges register reads and writes with the CPU over MMIO.</figcaption>
+    </figure>
+  </section>
+  <section>
+    <div>
+      <h2>DMA dot-product accelerator</h2>
+      <p>{{ .details.accelerator }}</p>
+      <p>{{ .details.pipeline }}</p>
+      <p>{{ partial "fill-facts.html" (dict "text" .details.simulation "facts" $facts) | markdownify }}</p>
+      <p>{{ partial "fill-facts.html" (dict "text" .details.inference "facts" $facts) | markdownify }}</p>
+      <a data-event="risc-verilog" href="{{ .repository }}/blob/main/modules/mac_accel.v">View the accelerator in Verilog</a>
+    </div>
+    <div style="display:grid;gap:14px;min-width:0">
+      <figure>
+        <svg
+          viewBox="0 0 400 144"
+          data-diagram="DMA data flow"
+          role="img"
+          aria-label="CPU configures the address generator over MMIO. The generator addresses RAM port B. Each pair of values feeds a multiplier and then a running sum, which the CPU reads back."
+        >
+          <path
+            class="wire"
+            d="M92 27H142 M135 20L142 27 135 34 M255 27H343V79 M336 72L343 79 350 72 M291 109H258 M265 102L258 109 265 116 M145 109H112 M119 102L112 109 119 116 M49 83V53 M42 60L49 53 56 60"
+          />
+          <rect class="block" x="6" y="5" width="86" height="45" rx="12"/>
+          <text x="49" y="34">CPU</text>
+          <rect class="block" x="145" y="5" width="110" height="54" rx="12"/>
+          <text x="200" y="26">Address</text>
+          <text x="200" y="46">generator</text>
+          <rect class="block" x="291" y="82" width="104" height="54" rx="12"/>
+          <text x="343" y="104">RAM</text>
+          <text x="343" y="124">Port B</text>
+          <rect class="block" x="145" y="83" width="110" height="52" rx="12"/>
+          <text x="200" y="115">Aᵢ × Bᵢ</text>
+          <rect class="gold" x="5" y="83" width="104" height="52" rx="12"/>
+          <text class="dark-ink" x="57" y="105">Running</text>
+          <text class="dark-ink" x="57" y="124">sum</text>
+          <g style="font-size:14px">
+            <text x="118" y="16">MMIO</text>
+            <text x="83" y="72">Result</text>
+          </g>
+        </svg>
+        <figcaption>The CPU sets up the transfer and reads back the sum.</figcaption>
+      </figure>
+      <figure>
+        <svg
+          viewBox="0 0 400 162"
+          data-diagram="Pipeline timing"
+          style="font-size:16px"
+          role="img"
+          aria-label="Three pairs in nine cycles after start. Reads alternate A and B in cycles 1 through 6. Products form in cycles 3, 5 and 7 and enter the sum in cycles 4, 6 and 8. Done rises in cycle 9."
+        >
+          <path
+            class="wire"
+            style="opacity:.15;stroke-width:1.5"
+            d="M97 23V160m33 0V23m33 0V160m33 0V23m33 0V160m33 0V23m33 0V160m33 0V23m33 0V160m33 0V23"
+          />
+          <g style="text-anchor:start">
+            <text x="4" y="17">Cycle</text>
+            <text x="4" y="46">Read</text>
+            <text x="4" y="80">Multiply</text>
+            <text x="4" y="114">Add</text>
+            <text x="4" y="148">Done</text>
+          </g>
+          <text x="114" y="17">1</text>
+          <rect class="block" x="100" y="27" width="28" height="27" rx="7"/>
+          <text class="" x="114" y="46">A₁</text>
+          <text x="147" y="17">2</text>
+          <rect class="block" x="133" y="27" width="28" height="27" rx="7"/>
+          <text class="" x="147" y="46">B₁</text>
+          <text x="180" y="17">3</text>
+          <rect class="block" x="166" y="27" width="28" height="27" rx="7"/>
+          <text class="" x="180" y="46">A₂</text>
+          <rect class="block" x="166" y="61" width="28" height="27" rx="7"/>
+          <text class="" x="180" y="80">P₁</text>
+          <text x="213" y="17">4</text>
+          <rect class="block" x="199" y="27" width="28" height="27" rx="7"/>
+          <text class="" x="213" y="46">B₂</text>
+          <rect class="gold" x="199" y="95" width="28" height="27" rx="7"/>
+          <text class="dark-ink" x="213" y="114">P₁</text>
+          <text x="246" y="17">5</text>
+          <rect class="block" x="232" y="27" width="28" height="27" rx="7"/>
+          <text class="" x="246" y="46">A₃</text>
+          <rect class="block" x="232" y="61" width="28" height="27" rx="7"/>
+          <text class="" x="246" y="80">P₂</text>
+          <text x="279" y="17">6</text>
+          <rect class="block" x="265" y="27" width="28" height="27" rx="7"/>
+          <text class="" x="279" y="46">B₃</text>
+          <rect class="gold" x="265" y="95" width="28" height="27" rx="7"/>
+          <text class="dark-ink" x="279" y="114">P₂</text>
+          <text x="312" y="17">7</text>
+          <rect class="block" x="298" y="61" width="28" height="27" rx="7"/>
+          <text class="" x="312" y="80">P₃</text>
+          <text x="345" y="17">8</text>
+          <rect class="gold" x="331" y="95" width="28" height="27" rx="7"/>
+          <text class="dark-ink" x="345" y="114">P₃</text>
+          <text x="378" y="17">9</text>
+          <rect class="gold" x="364" y="129" width="28" height="27" rx="7"/>
+          <text class="dark-ink" x="378" y="148">✓</text>
+        </svg>
+        <figcaption>Three pairs take nine cycles after start (2N + 3). Each product Pᵢ = Aᵢ × Bᵢ enters the sum one cycle later.</figcaption>
+      </figure>
+    </div>
+  </section>
+  <section>
+    <div>
+      <h2>RV32 Console</h2>
+      <p>{{ .details.console }}</p>
+      <p>{{ .details.drawing }}</p>
+      <a data-event="risc-demo" href="{{ .demo }}">Watch the hardware demo</a>
+    </div>
+    <figure>
+      <svg
+        viewBox="0 0 400 137"
+        data-diagram="Digit recognition"
+        role="img"
+        aria-label="Illustration of a handwritten seven converted into an eight by eight pixel grid and classified as seven by the FPGA."
+      >
+        <rect x="6" y="8" width="88" height="88" class="block" rx="14"/>
+        <path d="M26 32Q47 27 73 28Q47 59 40 78" class="wire" style="stroke-width:8"/>
+        <path class="wire" d="M110 52h30m-8-8 8 8-8 8"/>
+        <rect class="block" x="156" y="8" width="88" height="88" rx="14"/>
+        <rect x="164" y="16" width="8" height="8" rx="1.5" fill="var(--deep,#2546a3)" opacity=".12"/>
+        <rect x="173" y="16" width="8" height="8" rx="1.5" fill="var(--deep,#2546a3)" opacity=".12"/>
+        <rect x="182" y="16" width="8" height="8" rx="1.5" fill="var(--deep,#2546a3)" opacity=".12"/>
+        <rect x="191" y="16" width="8" height="8" rx="1.5" fill="var(--deep,#2546a3)" opacity=".12"/>
+        <rect x="200" y="16" width="8" height="8" rx="1.5" fill="var(--deep,#2546a3)" opacity=".12"/>
+        <rect x="209" y="16" width="8" height="8" rx="1.5" fill="var(--deep,#2546a3)" opacity=".12"/>
+        <rect x="218" y="16" width="8" height="8" rx="1.5" fill="var(--deep,#2546a3)" opacity=".12"/>
+        <rect x="227" y="16" width="8" height="8" rx="1.5" fill="var(--deep,#2546a3)" opacity=".12"/>
+        <rect x="164" y="25" width="8" height="8" rx="1.5" fill="var(--deep,#2546a3)" opacity=".12"/>
+        <rect x="173" y="25" width="8" height="8" rx="1.5" fill="var(--deep,#2546a3)"/>
+        <rect x="182" y="25" width="8" height="8" rx="1.5" fill="var(--deep,#2546a3)"/>
+        <rect x="191" y="25" width="8" height="8" rx="1.5" fill="var(--deep,#2546a3)"/>
+        <rect x="200" y="25" width="8" height="8" rx="1.5" fill="var(--deep,#2546a3)"/>
+        <rect x="209" y="25" width="8" height="8" rx="1.5" fill="var(--deep,#2546a3)"/>
+        <rect x="218" y="25" width="8" height="8" rx="1.5" fill="var(--deep,#2546a3)"/>
+        <rect x="227" y="25" width="8" height="8" rx="1.5" fill="var(--deep,#2546a3)" opacity=".12"/>
+        <rect x="164" y="34" width="8" height="8" rx="1.5" fill="var(--deep,#2546a3)" opacity=".12"/>
+        <rect x="173" y="34" width="8" height="8" rx="1.5" fill="var(--deep,#2546a3)" opacity=".12"/>
+        <rect x="182" y="34" width="8" height="8" rx="1.5" fill="var(--deep,#2546a3)" opacity=".12"/>
+        <rect x="191" y="34" width="8" height="8" rx="1.5" fill="var(--deep,#2546a3)" opacity=".12"/>
+        <rect x="200" y="34" width="8" height="8" rx="1.5" fill="var(--deep,#2546a3)" opacity=".12"/>
+        <rect x="209" y="34" width="8" height="8" rx="1.5" fill="var(--deep,#2546a3)"/>
+        <rect x="218" y="34" width="8" height="8" rx="1.5" fill="var(--deep,#2546a3)"/>
+        <rect x="227" y="34" width="8" height="8" rx="1.5" fill="var(--deep,#2546a3)" opacity=".12"/>
+        <rect x="164" y="43" width="8" height="8" rx="1.5" fill="var(--deep,#2546a3)" opacity=".12"/>
+        <rect x="173" y="43" width="8" height="8" rx="1.5" fill="var(--deep,#2546a3)" opacity=".12"/>
+        <rect x="182" y="43" width="8" height="8" rx="1.5" fill="var(--deep,#2546a3)" opacity=".12"/>
+        <rect x="191" y="43" width="8" height="8" rx="1.5" fill="var(--deep,#2546a3)" opacity=".12"/>
+        <rect x="200" y="43" width="8" height="8" rx="1.5" fill="var(--deep,#2546a3)"/>
+        <rect x="209" y="43" width="8" height="8" rx="1.5" fill="var(--deep,#2546a3)"/>
+        <rect x="218" y="43" width="8" height="8" rx="1.5" fill="var(--deep,#2546a3)" opacity=".12"/>
+        <rect x="227" y="43" width="8" height="8" rx="1.5" fill="var(--deep,#2546a3)" opacity=".12"/>
+        <rect x="164" y="52" width="8" height="8" rx="1.5" fill="var(--deep,#2546a3)" opacity=".12"/>
+        <rect x="173" y="52" width="8" height="8" rx="1.5" fill="var(--deep,#2546a3)" opacity=".12"/>
+        <rect x="182" y="52" width="8" height="8" rx="1.5" fill="var(--deep,#2546a3)" opacity=".12"/>
+        <rect x="191" y="52" width="8" height="8" rx="1.5" fill="var(--deep,#2546a3)"/>
+        <rect x="200" y="52" width="8" height="8" rx="1.5" fill="var(--deep,#2546a3)"/>
+        <rect x="209" y="52" width="8" height="8" rx="1.5" fill="var(--deep,#2546a3)" opacity=".12"/>
+        <rect x="218" y="52" width="8" height="8" rx="1.5" fill="var(--deep,#2546a3)" opacity=".12"/>
+        <rect x="227" y="52" width="8" height="8" rx="1.5" fill="var(--deep,#2546a3)" opacity=".12"/>
+        <rect x="164" y="61" width="8" height="8" rx="1.5" fill="var(--deep,#2546a3)" opacity=".12"/>
+        <rect x="173" y="61" width="8" height="8" rx="1.5" fill="var(--deep,#2546a3)" opacity=".12"/>
+        <rect x="182" y="61" width="8" height="8" rx="1.5" fill="var(--deep,#2546a3)"/>
+        <rect x="191" y="61" width="8" height="8" rx="1.5" fill="var(--deep,#2546a3)"/>
+        <rect x="200" y="61" width="8" height="8" rx="1.5" fill="var(--deep,#2546a3)" opacity=".12"/>
+        <rect x="209" y="61" width="8" height="8" rx="1.5" fill="var(--deep,#2546a3)" opacity=".12"/>
+        <rect x="218" y="61" width="8" height="8" rx="1.5" fill="var(--deep,#2546a3)" opacity=".12"/>
+        <rect x="227" y="61" width="8" height="8" rx="1.5" fill="var(--deep,#2546a3)" opacity=".12"/>
+        <rect x="164" y="70" width="8" height="8" rx="1.5" fill="var(--deep,#2546a3)" opacity=".12"/>
+        <rect x="173" y="70" width="8" height="8" rx="1.5" fill="var(--deep,#2546a3)" opacity=".12"/>
+        <rect x="182" y="70" width="8" height="8" rx="1.5" fill="var(--deep,#2546a3)"/>
+        <rect x="191" y="70" width="8" height="8" rx="1.5" fill="var(--deep,#2546a3)"/>
+        <rect x="200" y="70" width="8" height="8" rx="1.5" fill="var(--deep,#2546a3)" opacity=".12"/>
+        <rect x="209" y="70" width="8" height="8" rx="1.5" fill="var(--deep,#2546a3)" opacity=".12"/>
+        <rect x="218" y="70" width="8" height="8" rx="1.5" fill="var(--deep,#2546a3)" opacity=".12"/>
+        <rect x="227" y="70" width="8" height="8" rx="1.5" fill="var(--deep,#2546a3)" opacity=".12"/>
+        <rect x="164" y="79" width="8" height="8" rx="1.5" fill="var(--deep,#2546a3)" opacity=".12"/>
+        <rect x="173" y="79" width="8" height="8" rx="1.5" fill="var(--deep,#2546a3)" opacity=".12"/>
+        <rect x="182" y="79" width="8" height="8" rx="1.5" fill="var(--deep,#2546a3)" opacity=".12"/>
+        <rect x="191" y="79" width="8" height="8" rx="1.5" fill="var(--deep,#2546a3)" opacity=".12"/>
+        <rect x="200" y="79" width="8" height="8" rx="1.5" fill="var(--deep,#2546a3)" opacity=".12"/>
+        <rect x="209" y="79" width="8" height="8" rx="1.5" fill="var(--deep,#2546a3)" opacity=".12"/>
+        <rect x="218" y="79" width="8" height="8" rx="1.5" fill="var(--deep,#2546a3)" opacity=".12"/>
+        <rect x="227" y="79" width="8" height="8" rx="1.5" fill="var(--deep,#2546a3)" opacity=".12"/>
+        <path class="wire" d="M260 52h30m-8-8 8 8-8 8"/>
+        <rect x="306" y="8" width="88" height="88" class="gold" rx="14"/>
+        <text x="350" y="70" class="dark-ink" style="font-size:50px">7</text>
+        <text x="50" y="124">Drawing</text>
+        <text x="200" y="124">8 × 8 input</text>
+        <text x="350" y="124">Prediction</text>
+      </svg>
+      <figcaption>Example digit recognition workflow</figcaption>
+    </figure>
+  </section>
+</div>

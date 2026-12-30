@@ -1,0 +1,5 @@
+{{- $p := partial "project.html" .Page -}}
+{{- $summary := $p.summary -}}
+{{- with $p.experiment }}{{ $summary = replace $summary "{recall}" (printf "%v" .recall_at_10_approx) }}{{ end -}}
+{{- with $p.benchmark }}{{ $summary = replace $summary "{speedup}" (printf "%.1f" (float .speedup_approx)) }}{{ end -}}
+{{- $summary -}}

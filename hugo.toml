@@ -1,0 +1,12 @@
+baseURL = "https://its-atin.github.io/"
+locale = "en-IN"
+title = "Atin Gupta"
+# The portfolio has no dated posts or taxonomy pages.
+disableKinds = ["taxonomy", "term", "rss"]
+
+[markup.goldmark.extensions]
+typographer = false
+
+[params.analytics]
+enabled = true
+endpoint = "https://its-atin.goatcounter.com/count"

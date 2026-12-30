@@ -1,0 +1,102 @@
+{{ define "main" }}
+  {{ $events := hugo.Data.profile.achievements }}
+  {{ $cf := index (where $events "event" "Codeforces") 0 }}
+
+  <section>
+    <div class="head">
+      <h2>Highlights</h2>
+      <a href="/achievements/">All achievements {{ partial "arrow.html" . }}
+      </a>
+    </div>
+    <div class="highlights">
+      <a class="highlight" href="/about/">
+        <svg
+          viewBox="12 12 76 76"
+          aria-hidden="true"
+          fill="none"
+          stroke="var(--cv-fill)"
+          stroke-linejoin="round"
+          stroke-linecap="round"
+          stroke-width="4"
+        >
+          <path d="M32 48v14q18 12 36 0V48M76 46v14"/>
+          <path fill="var(--highlight-fill)" d="m23 44 27-13 27 13-27 13Z"/>
+        </svg>
+        <div>
+          <strong>{{ with hugo.Data.profile.education.university }}{{ printf "%.2f" .cgpa }} / {{ .scale }}{{ end }}</strong>
+          <p>CGPA</p>
+        </div>
+      </a>
+      <a class="highlight" href="/achievements/">
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <circle cx="50" cy="50" r="46" fill="var(--tint)"/>
+          <g
+            stroke="var(--cv-fill)"
+            stroke-width="5"
+            stroke-linejoin="round"
+            stroke-linecap="round"
+            fill="var(--highlight-fill)"
+          >
+            <rect x="22" y="42" width="13" height="31" rx="4"/>
+            <rect x="44" y="24" width="13" height="49" rx="4"/>
+            <rect x="66" y="51" width="13" height="22" rx="4"/>
+          </g>
+        </svg>
+        <div>
+          <strong>
+            <span data-cf-rating>{{ $cf.peak_rating }}</span>
+          </strong>
+          <p>Codeforces · <span data-cf-rank>{{ $cf.result }}</span>
+          </p>
+        </div>
+      </a>
+      <a class="highlight" href="/achievements/">
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <circle cx="50" cy="50" r="46" fill="var(--tint)"/>
+          <g
+            stroke="var(--cv-fill)"
+            stroke-width="5"
+            stroke-linejoin="round"
+            stroke-linecap="round"
+            fill="var(--highlight-fill)"
+          >
+            <rect x="20" y="26" width="60" height="48" rx="9"/>
+            <path fill="none" d="m38 43-8 7 8 7m24-14 8 7-8 7M54 38l-8 24"/>
+          </g>
+        </svg>
+        <div>
+          <strong>#{{ (index (where $events "event" "ICPC India Prelims") 0).rank }}</strong>
+          <p>ICPC India Prelims</p>
+        </div>
+      </a>
+      <a class="highlight" href="/achievements/">
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <circle cx="50" cy="50" r="46" fill="var(--tint)"/>
+          <g
+            stroke="var(--cv-fill)"
+            stroke-width="5"
+            stroke-linejoin="round"
+            stroke-linecap="round"
+            fill="var(--highlight-fill)"
+          >
+            <path fill="none" d="M22 27v47h56"/>
+            <path d="M30 63l16-19 10 8 15-21M56 31h15v15" fill="none"/>
+            <circle cx="46" cy="44" r="6"/>
+          </g>
+        </svg>
+        <div>
+          <strong>#{{ (index (where $events "event" "IICPC QuantFest") 0).rank }}</strong>
+          <p>IICPC QuantFest Regionals</p>
+        </div>
+      </a>
+    </div>
+  </section>
+  <section>
+    <div class="head">
+      <h2>What’s new</h2>
+      <a href="/updates/" aria-label="View all updates">View all {{ partial "arrow.html" . }}
+      </a>
+    </div>
+    {{ partial "updates.html" (dict "archive" false) }}
+  </section>
+{{ end }}

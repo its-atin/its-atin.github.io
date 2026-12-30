@@ -1,0 +1,11 @@
+<div class="soc-detail">
+  <section>
+    <div>
+      <p>{{ replace .introduction "{date}" (time.Format "January 2006" (printf "%s-01" .date)) }}</p>
+      <p>{{ .reflection | markdownify }}</p>
+      <ul class="tech-tags" aria-label="Python libraries">{{ range .tags }}<li>{{ . }}</li>{{ end }}</ul>
+      <a data-event="prosperity-recap" href="{{ .recap }}">Read my competition recap on LinkedIn</a>
+    </div>
+    {{ partial "prosperity-ranks.html" . }}
+  </section>
+</div>

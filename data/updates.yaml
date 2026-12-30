@@ -1,0 +1,61 @@
+# Dates are quoted YYYY-MM or YYYY. Only month-dated updates appear on Home.
+# Keep the desired display order for ties. Use **bold** for the key phrase.
+# Braced words are filled from profile.yaml by the updates partial.
+# Optional target links the entry to a portfolio page.
+- date: "2026-11"
+  text: "Promoted to **Senior Coordinator** for competitive programming at Coding Club."
+  target: /about/
+
+- date: "2026-11"
+  text: "Completed and tested our **RISC-V processor** on an FPGA board."
+  target: /projects/risc/
+
+- date: "2026-10"
+  text: "Our team ranked **{icpc} in ICPC India Prelims** among {teams} teams."
+  target: /achievements/
+
+- date: "2026-09"
+  text: "Ranked **{quantfest} in IICPC QuantFest Regionals**."
+  target: /achievements/
+
+- date: "2026-09"
+  text: "Started working on **VectorDB**."
+  target: /projects/vectordb/
+
+- date: "2026-07"
+  text: "Finished my computer vision internship at **NeoPhyte**."
+  target: /experience/
+
+- date: "2026-04"
+  text: "Finished {campus_rank} at IIT Guwahati in **{prosperity}**."
+  target: /projects/prosperity/
+
+- date: "2026-01"
+  text: "Joined **Coding Club** as Deputy Coordinator for competitive programming."
+  target: /about/
+
+- date: "2026-01"
+  text: "Joined the Quant and Capital teams of the **Finance and Economics Club**."
+  target: /about/
+
+- date: "2025-07"
+  text: "Started my B.Tech. in Computer Science and Engineering at **IIT Guwahati**."
+  target: /about/
+
+- date: "2025-05"
+  text: "Secured **AIR {jee} in JEE Advanced**."
+  target: /achievements/
+
+- date: "2025-03"
+  text: "Completed **CBSE Class XII** with {class_xii}%."
+
+- date: "2025-01"
+  text: "Secured **AIR {jee_main} ({jee_percentile}%ile) in JEE Main**."
+  target: /achievements/
+
+- date: "2024-06"
+  text: "Scored **{sat} on the SAT**, including {sat_math} in Math."
+  target: /achievements/
+
+- date: "2023-03"
+  text: "Completed **CBSE Class X** with {class_x}%."

@@ -1,0 +1,75 @@
+{{ if .IsHome }}
+<style>
+  .hero p a {
+    text-decoration: underline;
+    text-underline-offset: 0.16em;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .homepage :is(.highlight, .updates li):nth-child(2) {
+      --delay: 160ms;
+    }
+    .homepage :is(.highlight, .updates li):nth-child(3) {
+      --delay: 320ms;
+    }
+    .homepage :is(.highlight, .updates li):nth-child(4) {
+      --delay: 480ms;
+    }
+    .homepage > section.await-scroll :is(.head, .highlight, .updates li) {
+      opacity: 0;
+      transform: translateY(24px);
+      pointer-events: none;
+    }
+    .homepage > section.revealed :is(.head, .highlight, .updates li) {
+      transition:
+        opacity 420ms ease-out,
+        transform 600ms cubic-bezier(0.22, 0.75, 0.26, 1);
+      transition-delay: var(--delay, 0ms);
+    }
+    .homepage > section:focus-within :is(.head, .highlight, .updates li) {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+  }
+</style>
+{{ end }}
+<link rel="preload" href="/js/motion.js" as="script">
+<link rel="preload" href="/js/intro.js" as="script">
+<style>
+  html.intro-pending::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 99998;
+    background: var(--frame);
+  }
+</style>
+<script>
+  ;(() => {
+    const navigation = performance.getEntriesByType('navigation')[0]
+    const returning = navigation?.type === 'back_forward' || navigation?.type === 'reload'
+    const landing = new URL(location.href).searchParams.has('land')
+    let firstVisit = false
+    try {
+      const key = 'atin-intro-seen'
+      if (!sessionStorage.getItem(key)) {
+        sessionStorage.setItem(key, '1')
+        firstVisit = true
+      }
+    } catch {
+      /* Without tab storage, skip the intro instead of repeating it. */
+    }
+    if (
+      returning ||
+      (!firstVisit && !landing) ||
+      matchMedia('(prefers-reduced-motion: reduce)').matches
+    )
+      return
+    document.documentElement.classList.add('intro-pending')
+    window.addEventListener(
+      'load',
+      () => document.documentElement.classList.remove('intro-pending'),
+      { once: true }
+    )
+  })()
+</script>

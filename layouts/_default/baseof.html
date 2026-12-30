@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="{{ site.Language.Locale }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    {{ if eq .Layout "about" }}
+      <link rel="stylesheet" href="/css/campus.css">
+      <link rel="stylesheet" href="/css/outside-cs.css">
+    {{ else if eq .Layout "achievements" }}
+      <link rel="stylesheet" href="/css/achievements.css">
+    {{ end }}
+    {{ partial "metadata.html" . }}
+    <script>
+      const themeKey = 'atin-portfolio-theme'
+      const systemTheme = window.matchMedia('(prefers-color-scheme: dark)')
+      let themeMode = 'system'
+      try {
+        const saved = localStorage.getItem(themeKey)
+        if (saved === 'light' || saved === 'dark') themeMode = saved
+      } catch {}
+      function applyTheme() {
+        document.documentElement.classList.toggle(
+          'dark',
+          themeMode === 'system' ? systemTheme.matches : themeMode === 'dark'
+        )
+      }
+      applyTheme()
+      systemTheme.addEventListener('change', applyTheme)
+    </script>
+    <link rel="stylesheet" href="/css/portfolio.css">
+    {{ partial "motion-head.html" . }}
+  </head>
+  <body data-pages="{{ site.Home.RelPermalink }}{{ range site.RegularPages }} {{ .RelPermalink }}{{ end }}">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="frame">
+      {{ partial "header.html" . }}
+      <main id="main-content" tabindex="-1">
+        <div id="opening">
+          {{ if .IsHome }}
+            {{ partial "intro.html" . }}
+          {{ else if ne .Kind "404" }}
+            <div class="page">
+              <div class="back">
+                {{ if .Params.project }}
+                  <a href="/projects/">← Projects</a>
+                {{ else }}
+                  <a href="/">← Home</a>
+                {{ end }}
+              </div>
+              <h1>{{ .Title }}</h1>
+              {{ with .Params.subtitle }}<p>{{ . }}</p>{{ end }}
+            </div>
+          {{ end }}
+        </div>
+        {{ $bodyClass := cond .IsHome "homepage" "inner" }}
+        {{ if eq .Layout "updates" }}{{ $bodyClass = "inner archive" }}{{ end }}
+        <div class="page-body {{ $bodyClass }}">
+          {{ block "main" . }}{{ end }}
+        </div>
+      </main>
+    </div>
+    <script src="/js/theme.js"></script>
+    {{ if eq .Layout "experience" }}
+      <script src="/js/metrics.js"></script>
+    {{ end }}
+    {{ if or .IsHome (eq .Layout "achievements") }}
+      {{ $handle := path.Base (urls.Parse hugo.Data.profile.profiles.codeforces).Path }}
+      <script src="/js/codeforces.js" data-handle="{{ $handle }}"></script>
+      {{ if eq .Layout "achievements" }}
+        <script src="/js/rating-chart.js" data-handle="{{ $handle }}"></script>
+      {{ end }}
+    {{ end }}
+    {{ partial "motion-scripts.html" . }}
+    {{ if and hugo.IsProduction (not hugo.IsServer) site.Params.analytics.enabled (ne .Kind "404") }}
+      <script defer src="/js/analytics.js" data-host="{{ (urls.Parse site.BaseURL).Host }}"
+              data-endpoint="{{ site.Params.analytics.endpoint }}"></script>
+    {{ end }}
+  </body>
+</html>

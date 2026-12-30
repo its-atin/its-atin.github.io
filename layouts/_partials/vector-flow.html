@@ -1,0 +1,96 @@
+<svg
+  id="insertion-flow"
+  class="vdb-flow"
+  viewBox="0 0 420 145"
+  role="img"
+  aria-labelledby="flow-title flow-desc"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <title id="flow-title">Insert, split and repair</title>
+  <desc id="flow-desc">
+    The gold vector enters a full partition. After the split it belongs to the lower partition.
+    A dashed gold circle shows a new reference to that same vector in the upper partition.
+  </desc>
+  <g
+    fill="var(--paper,#fff)"
+    stroke="var(--deep,#2546a3)"
+    stroke-width="3"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <g class="insert">
+      <rect x="5" y="43" width="82" height="64" rx="15"/>
+      <g class="original" fill="var(--mid,#486cd6)" stroke="none">
+        <circle cx="24" cy="64" r="6"/>
+        <circle cx="46" cy="64" r="6"/>
+        <circle cx="68" cy="64" r="6"/>
+        <circle cx="24" cy="86" r="6"/>
+        <circle cx="46" cy="86" r="6"/>
+        <circle cx="68" cy="86" r="6"/>
+      </g>
+      <path class="entry-arrow" d="M46 23v12m-6-6 6 6 6-6" fill="none"/>
+      <circle
+        class="incoming"
+        cx="46"
+        cy="10"
+        r="7"
+        fill="var(--accent,#ffd065)"
+        stroke="var(--solid,#142654)"
+        stroke-width="2"
+      />
+    </g>
+    <path class="split-arrow" d="M110 58h29m-8-8 8 8-8 8" fill="none"/>
+    <g class="split" transform="translate(155 0)">
+      <g class="upper">
+        <rect y="9" width="82" height="42" rx="13"/>
+        <g fill="var(--mid)" stroke="none">
+          <circle cx="19" cy="30" r="6"/>
+          <circle cx="41" cy="30" r="6"/>
+          <circle cx="63" cy="30" r="6"/>
+        </g>
+      </g>
+      <g class="lower">
+        <rect y="65" width="82" height="42" rx="13"/>
+        <g fill="var(--mid)" stroke="none">
+          <circle cx="17" cy="86" r="6"/>
+          <circle cx="33" cy="86" r="6"/>
+          <circle cx="49" cy="86" r="6"/>
+        </g>
+        <circle cx="65" cy="86" r="6" fill="var(--accent)" stroke="var(--solid)" stroke-width="2"/>
+      </g>
+    </g>
+    <path class="repair-arrow" d="M251 58h29m-8-8 8 8-8 8" fill="none"/>
+    <g class="repaired">
+      <rect x="295" y="9" width="96" height="42" rx="13"/>
+      <rect x="295" y="65" width="96" height="42" rx="13"/>
+      <g fill="var(--mid,#486cd6)" stroke="none">
+        <circle cx="312" cy="30" r="6"/>
+        <circle cx="332" cy="30" r="6"/>
+        <circle cx="352" cy="30" r="6"/>
+        <circle cx="312" cy="86" r="6"/>
+        <circle cx="332" cy="86" r="6"/>
+        <circle cx="352" cy="86" r="6"/>
+      </g>
+      <circle cx="373" cy="86" r="6" fill="var(--accent,#ffd065)" stroke="var(--solid,#142654)" stroke-width="2"/>
+    </g>
+    <g class="reference">
+      <circle
+        cx="373"
+        cy="30"
+        r="10"
+        fill="none"
+        stroke="var(--deep,#2546a3)"
+        stroke-width="2.5"
+        stroke-dasharray="4 6.47"
+      />
+      <circle cx="373" cy="30" r="5" fill="var(--accent,#ffd065)" stroke="none"/>
+    </g>
+    <path class="repair-route" pathLength="1" d="M392 86h9q12 0 12-12V42q0-12-12-12h-6" fill="none"/>
+    <path class="repair-tip" d="M401 24l-6 6 6 6" fill="none"/>
+  </g>
+  <g fill="currentColor" font-size="17" font-weight="600" text-anchor="middle">
+    <text x="46" y="136">Insert</text>
+    <text x="196" y="136">Split</text>
+    <text x="342" y="136">Repair</text>
+  </g>
+</svg>

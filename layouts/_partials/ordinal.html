@@ -1,0 +1,6 @@
+{{- $ending := mod . 100 -}}
+{{- $suffix := "th" -}}
+{{- if or (lt $ending 11) (gt $ending 13) -}}
+  {{- $suffix = index (slice "th" "st" "nd" "rd" "th" "th" "th" "th" "th" "th") (mod . 10) -}}
+{{- end -}}
+{{- printf "%v%s" . $suffix -}}

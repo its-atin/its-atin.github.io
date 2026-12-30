@@ -1,0 +1,98 @@
+{{- $profile := hugo.Data.profile -}}
+{{- $events := dict -}}
+{{- range $profile.achievements -}}
+  {{- $events = merge $events (dict .event .) -}}
+{{- end -}}
+<div class="ach-list">
+  <section class="ach-programming">
+    <div class="ach-summary">
+      <h2>Competitive programming</h2>
+      <div class="ach-peak">
+        <a href="{{ $profile.profiles.codeforces }}">Codeforces · {{ path.Base (urls.Parse $profile.profiles.codeforces).Path }}</a>
+        {{ with index $events "Codeforces" }}
+          <div>
+            <strong data-cf-rating>{{ .peak_rating }}</strong> <b data-cf-rank>{{ .result }}</b>
+          </div>
+        {{ end }}
+        <span>Peak rating</span>
+      </div>
+      {{ with index $events "ICPC India Prelims" }}
+        <div class="ach-icpc">
+          <h3>{{ .event }} · {{ .year }}</h3>
+          <p>{{ partial "ordinal.html" .rank }} among {{ .teams }} teams</p>
+        </div>
+      {{ end }}
+    </div>
+    <figure class="ach-chart">
+      <figcaption>Codeforces rating over time</figcaption>
+      <span class="sr-only" id="rating-summary"></span>
+      <div data-rating-plot></div>
+      <a data-rating-detail href="{{ $profile.profiles.codeforces }}">View contest history on Codeforces</a>
+    </figure>
+  </section>
+  <section>
+    <h2>Quantitative finance</h2>
+    <dl>
+      {{ with index $events "IICPC QuantFest" }}
+        <div>
+          <dt>{{ .event }} <small>{{ .year }}</small></dt>
+          <dd>{{ partial "ordinal.html" .rank }} in regionals</dd>
+        </div>
+      {{ end }}
+      {{ range where $profile.projects "id" "prosperity" }}
+        <div>
+          <dt>{{ .name }} <small>{{ substr .date 0 4 }}</small></dt>
+          <dd>
+            {{ partial "ordinal.html" .final_rank.global }} worldwide ·
+            {{ partial "ordinal.html" .final_rank.india }} in India ·
+            {{ partial "ordinal.html" .final_rank.iit_guwahati }} at IIT Guwahati
+          </dd>
+        </div>
+      {{ end }}
+    </dl>
+  </section>
+  <section>
+    <h2>High school</h2>
+    <dl>
+      {{ range slice "JEE Advanced" "JEE Main" "Indian National Mathematical Olympiad" "National Standard Examination in Chemistry" "National Standard Examination in Physics" "SAT" }}
+        {{ with index $events . }}
+          <div>
+            <dt>{{ .event }} <small>{{ .year }}</small></dt>
+            <dd>
+              {{- if .rank }}AIR {{ .rank }}{{ with .percentile }} · {{ . }} percentile{{ end }}
+              {{- else if eq .event "SAT" }}{{ .score }} · Math {{ .math }}
+              {{- else }}{{ .result }}{{ end -}}
+            </dd>
+          </div>
+        {{ end }}
+      {{ end }}
+    </dl>
+  </section>
+  <details class="ach-misc">
+    <summary>Miscellaneous</summary>
+    <dl>
+      {{ range slice "AMS Derive" "Integral Cup Season 2" }}
+        {{ with index $events . }}
+          <div>
+            <dt>{{ .event }} <small>{{ .year }}</small></dt>
+            <dd>{{ .result }}</dd>
+          </div>
+        {{ end }}
+      {{ end }}
+      {{ with index $events "Kriti · Financial consulting" }}
+        <div>
+          <dt>
+            <a href="{{ .repository }}">{{ .event }}</a> <small>{{ .year }}</small>
+          </dt>
+          <dd>{{ .result }}</dd>
+        </div>
+      {{ end }}
+      {{ with index $events "Dr. Homi Bhabha Balvaidnyanik Competition" }}
+        <div>
+          <dt>{{ .event }} <small>{{ delimit .years ", " }}</small></dt>
+          <dd>Two silver medals</dd>
+        </div>
+      {{ end }}
+    </dl>
+  </details>
+</div>
